@@ -1,23 +1,23 @@
-// Late Again: The One-Line Excuse-Off — u-quick-wren-74-4139-late-again-the-one-line-excuse-c32f88ef
-// Writes excuse for arriving late to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-// Submit-session pass: the gate below still runs before any write, and the bed still negotiates.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join } from "node:path";
+// Late Again: The One-Line Excuse-Off — submit-session rewrite.
+// The alarm went off, the bed filed a complaint, negotiations followed.
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const LINE =
+const verdict =
   "My alarm went off, I snoozed it, and my bed filed a formal complaint, so we spent the morning in negotiations.";
 
-// Gate: the entry must be UTF-8 text of 1 to 140 characters, not only whitespace.
-if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
-  throw new Error(`Entry line is ${LINE.length} characters; gate requires 1 to 140 characters.`);
+// The gate: 1 to 140 characters, not only whitespace, one line.
+const size = verdict.length;
+if (size < 1 || size > 140 || verdict.trim().length === 0) {
+  throw new Error("Entry line is " + size + " characters; gate requires 1 to 140 characters.");
 }
-if (LINE.includes("\n")) {
+if (verdict.includes("\n")) {
   throw new Error("Entry must be a single line.");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, LINE, "utf8");
-chmodSync(outFile, 0o644);
-console.log(`Late excuse filed: ${LINE.length} characters to ${outFile}`);
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(dir, { recursive: true });
+const target = path.join(dir, "entry.txt");
+fs.writeFileSync(target, verdict, "utf8");
+fs.chmodSync(target, 0o644);
+console.log("Morning negotiation filed: " + verdict.length + " characters to " + target);
