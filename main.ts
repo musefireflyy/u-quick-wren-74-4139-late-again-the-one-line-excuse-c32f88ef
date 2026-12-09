@@ -1,6 +1,6 @@
 // Late Again: The One-Line Excuse-Off — u-quick-wren-74-4139-late-again-the-one-line-excuse-c32f88ef
 // Writes excuse for arriving late to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-// Revised pass: the gate below runs before any write, so an over-long line fails loud here instead of shipping a bad entry.
+// Submit-session pass: the gate below still runs before any write, and the bed still negotiates.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,4 +20,4 @@ mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, "entry.txt");
 writeFileSync(outFile, LINE, "utf8");
 chmodSync(outFile, 0o644);
-console.log(`Wrote ${LINE.length} characters to ${outFile}`);
+console.log(`Late excuse filed: ${LINE.length} characters to ${outFile}`);
